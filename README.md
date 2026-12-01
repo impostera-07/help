@@ -503,3 +503,304 @@ To run in Chrome:
 ```bash
 flutter run -d chrome
 ```
+# Experiment 4: REST API Integration in Flutter
+
+## 4(a) Fetch Data from a REST API
+
+### Aim
+To fetch data from a REST API using Flutter and display the server response.
+
+### Theory
+A REST API allows an application to communicate with a server and exchange data.
+
+Common HTTP methods:
+- GET – Fetches data from a server.
+- POST – Sends data to a server.
+- PUT – Updates existing data.
+- DELETE – Deletes data from a server.
+
+The HTTP package is used in Flutter to send API requests.
+
+### Step 1: Install HTTP Package
+
+Run the following command in the terminal:
+
+```bash
+flutter pub add http
+```
+
+### Program
+
+```dart
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatefulWidget {
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+
+  List users = [];
+
+  Future<void> fetchData() async {
+
+    final response = await http.get(
+      Uri.parse('https://jsonplaceholder.typicode.com/users'),
+    );
+
+    if (response.statusCode == 200) {
+      setState(() {
+        users = jsonDecode(response.body);
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    fetchData();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("REST API Example"),
+      ),
+
+      body: Center(
+        child: users.isEmpty
+            ? CircularProgressIndicator()
+            : Text("Data fetched successfully: ${users.length} users"),
+      ),
+    );
+  }
+}
+```
+
+### Explanation
+
+1. **http package:** Used to send HTTP requests.
+2. **http.get():** Fetches data from the API.
+3. **Uri.parse():** Converts the API URL into a URI.
+4. **response.statusCode:** Checks whether the request was successful.
+5. **response.body:** Contains the data returned by the server.
+6. **jsonDecode():** Converts JSON data into Dart objects.
+7. **setState():** Updates the UI when data changes.
+8. **initState():** Calls the API when the screen loads.
+
+### Result
+Successfully fetched user data from a REST API using Flutter.
+
+---
+
+## 4(b) Display the Fetched Data in a Meaningful Way in the UI
+
+### Aim
+To display the data fetched from a REST API in a meaningful and user-friendly format using Flutter widgets.
+
+### Theory
+After fetching data from an API, Flutter provides different widgets to display the information:
+
+- **ListView.builder:** Displays data in a scrollable list.
+- **Card:** Displays information inside separate cards.
+- **ListTile:** Organizes information into title and subtitle.
+- **Text:** Displays user information.
+- **CircularProgressIndicator:** Shows the loading status.
+
+### Program
+
+```dart
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: UserPage(),
+    );
+  }
+}
+
+class UserPage extends StatefulWidget {
+  @override
+  State<UserPage> createState() => _UserPageState();
+}
+
+class _UserPageState extends State<UserPage> {
+
+  List users = [];
+  bool loading = true;
+
+  Future<void> fetchUsers() async {
+
+    final response = await http.get(
+      Uri.parse('https://jsonplaceholder.typicode.com/users'),
+    );
+
+    if (response.statusCode == 200) {
+      setState(() {
+        users = jsonDecode(response.body);
+        loading = false;
+      });
+    } else {
+      setState(() {
+        loading = false;
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    fetchUsers();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("User Details"),
+        backgroundColor: Colors.blue,
+      ),
+
+      body: loading
+          ? Center(child: CircularProgressIndicator())
+          : users.isEmpty
+              ? Center(child: Text("No data available"))
+              : ListView.builder(
+                  itemCount: users.length,
+
+                  itemBuilder: (context, index) {
+
+                    return Card(
+                      margin: EdgeInsets.all(10),
+
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          child: Text(
+                            users[index]['id'].toString(),
+                          ),
+                        ),
+
+                        title: Text(
+                          users[index]['name'],
+                        ),
+
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(users[index]['email']),
+                            Text(users[index]['phone']),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+    );
+  }
+}
+```
+
+### Explanation
+
+1. **ListView.builder:** Displays multiple users in a scrollable list.
+2. **itemCount:** Specifies the number of items.
+3. **itemBuilder:** Creates each list item dynamically.
+4. **Card:** Displays each user's details inside a card.
+5. **ListTile:** Organizes user information.
+6. **CircleAvatar:** Displays the user ID inside a circle.
+7. **CircularProgressIndicator:** Displays a loading animation.
+8. **setState():** Refreshes the screen with fetched data.
+
+### Output
+The application displays user details such as:
+- User ID
+- User Name
+- Email Address
+- Phone Number
+
+### Result
+Successfully fetched data from a REST API and displayed it in a meaningful format using Flutter widgets.
+
+---
+
+## Difference Between 4(a) and 4(b)
+
+| 4(a) Fetch API Data | 4(b) Display API Data |
+|---|---|
+| Fetches data from the API | Displays fetched data |
+| Uses HTTP GET | Uses ListView.builder |
+| Uses jsonDecode() | Uses Card and ListTile |
+| Receives server response | Shows information on screen |
+
+## Technologies Used
+
+- Flutter
+- Dart
+- HTTP Package
+- REST API
+- JSON
+- Visual Studio Code
+
+## API Used
+
+JSONPlaceholder: https://jsonplaceholder.typicode.com/users
+
+## How to Run
+
+1. Create a Flutter project:
+
+```bash
+flutter create myapp
+```
+
+2. Open the project:
+
+```bash
+cd myapp
+```
+
+3. Install the HTTP package:
+
+```bash
+flutter pub add http
+```
+
+4. Replace the code in `lib/main.dart` with the required program.
+
+5. Run the application:
+
+```bash
+flutter run
+```
+
+To run in Chrome:
+
+```bash
+flutter run -d chrome
+```
