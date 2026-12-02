@@ -426,3 +426,205 @@ Thus, the program to work with form data using ExpressJS was successfully execut
 ```text
 Added Experiment 2 - ExpressJS Templating and Form Data (2a and 2b)
 ```
+# Experiment 5: ReactJS – JSX and Components
+
+## 5(a) Write a Program for Writing Markup with JSX
+
+### Aim
+To write a program for writing markup using JSX in ReactJS.
+
+### Description
+JSX stands for JavaScript XML. It allows us to write HTML-like code inside JavaScript. It makes UI development easier, readable and maintainable.
+
+### Technologies Used
+- ReactJS
+- JavaScript
+- JSX
+- HTML
+
+### Program: App.js
+
+```jsx
+function App() {
+    return (
+        <div>
+            <h1>Welcome to JSX</h1>
+            <p>JSX makes writing UI easier!</p>
+        </div>
+    );
+}
+
+export default App;
+```
+
+### Execution
+
+```bash
+npx create-react-app myapp
+cd myapp
+npm start
+```
+
+Replace the code in `src/App.js` with the above program.
+
+### Output
+
+```text
+Welcome to JSX
+
+JSX makes writing UI easier!
+```
+
+### Explanation
+
+1. `function App()` creates a functional component.
+2. `return()` returns the JSX markup.
+3. `<div>` acts as a parent container.
+4. `<h1>` displays the heading.
+5. `<p>` displays the paragraph.
+6. `export default App` exports the component.
+
+### Result
+Thus, the program for writing markup using JSX in ReactJS was successfully executed.
+
+---
+
+## 5(b) Write a Program for Creating and Nesting Components (Function and Class)
+
+### Aim
+To write a program for creating and nesting function and class components in ReactJS.
+
+### Description
+Components are reusable building blocks of a React application.
+
+There are two types of components:
+
+1. **Function Component:** A JavaScript function that returns JSX.
+2. **Class Component:** A JavaScript class that extends React.Component and uses the render() method to return JSX.
+
+Component nesting means using one component inside another component.
+
+### Technologies Used
+- ReactJS
+- JavaScript
+- JSX
+
+### Program: App.js
+
+```jsx
+import React from 'react';
+
+// Function Component
+function Greeting() {
+    return <h2>Hello from Function Component</h2>;
+}
+
+// Class Component
+class Welcome extends React.Component {
+    render() {
+        return (
+            <div>
+                <h2>Hello from Class Component</h2>
+                <Greeting />
+            </div>
+        );
+    }
+}
+
+// Main Component
+function App() {
+    return (
+        <div>
+            <h1>React Components Example</h1>
+            <Welcome />
+        </div>
+    );
+}
+
+export default App;
+```
+
+### Execution
+
+```bash
+npx create-react-app myapp
+cd myapp
+npm start
+```
+
+Replace the code in `src/App.js` with the above program.
+
+### Output
+
+```text
+React Components Example
+
+Hello from Class Component
+
+Hello from Function Component
+```
+
+### Explanation
+
+1. **Greeting Component:** A function component that displays a message.
+2. **Welcome Component:** A class component that displays a message and calls the Greeting component.
+3. **render():** Used inside the class component to return JSX.
+4. **App Component:** The main component that calls the Welcome component.
+5. **Component Nesting:** One component is used inside another component.
+
+### Component Nesting Structure
+
+```text
+App (Main Component)
+    |
+    └── Welcome (Class Component)
+              |
+              └── Greeting (Function Component)
+```
+
+### Difference Between Function and Class Components
+
+| Function Component | Class Component |
+|---|---|
+| Uses JavaScript function | Uses JavaScript class |
+| Returns JSX | Uses render() |
+| Simple syntax | Comparatively lengthy syntax |
+| Supports Hooks | Uses lifecycle methods and state |
+| Example: Greeting | Example: Welcome |
+
+### Result
+Thus, the program for creating and nesting function and class components in ReactJS was successfully executed.
+
+---
+
+## Important Viva Questions
+
+**1. What is JSX?**
+
+JSX stands for JavaScript XML. It allows writing HTML-like code inside JavaScript.
+
+**2. What is a React component?**
+
+A component is a reusable building block of a React application.
+
+**3. What are the types of components?**
+
+Function components and class components.
+
+**4. What is component nesting?**
+
+Using one component inside another component.
+
+**5. What is render() in React?**
+
+The render() method returns JSX from a class component.
+
+**6. What is the use of export default?**
+
+It allows a component to be imported and used in another file.
+
+## GitHub Commit Message
+
+```text
+Added Experiment 5 - JSX and React Components (5a and 5b)
+```
