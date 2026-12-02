@@ -628,3 +628,232 @@ It allows a component to be imported and used in another file.
 ```text
 Added Experiment 5 - JSX and React Components (5a and 5b)
 ```
+# Experiment 6: ReactJS – Props, States, Styles and Display Data
+
+## 6(a) Write a Program to Work with Props and States
+
+### Aim
+To write a ReactJS program to understand and work with props and states.
+
+### Description
+
+**Props:**
+- Props are used to pass data from one component to another.
+- Props are read-only.
+- They help create reusable components.
+
+**State:**
+- State is data managed inside a component.
+- State can be updated.
+- It is used to make web pages interactive.
+
+### Technologies Used
+- ReactJS
+- JavaScript
+- JSX
+
+### Program: App.js
+
+```jsx
+import React, { useState } from "react";
+
+function App() {
+    const [count, setCount] = useState(0);
+
+    return (
+        <div>
+            <h2 style={{ color: "green" }}>
+                Hello, Students!
+            </h2>
+
+            <p>You clicked {count} times</p>
+
+            <button onClick={() => setCount(count + 1)}>
+                Click Me
+            </button>
+        </div>
+    );
+}
+
+export default App;
+```
+
+### Execution
+
+```bash
+npm start
+```
+
+### Output
+
+```text
+Hello, Students!
+
+You clicked 0 times
+
+[Click Me]
+```
+
+After clicking the button, the count increases:
+
+```text
+You clicked 1 times
+```
+
+### Explanation
+
+1. `useState(0)` initializes the count value to 0.
+2. `count` stores the current state value.
+3. `setCount()` updates the state.
+4. `onClick` handles the button click event.
+5. `count + 1` increases the count whenever the button is clicked.
+6. React automatically updates the screen when the state changes.
+
+### Important Concepts
+
+| Concept | Description |
+|---|---|
+| Props | Pass data between components |
+| State | Stores component data |
+| useState() | Hook used to manage state |
+| setCount() | Updates the state value |
+| onClick | Handles button click events |
+
+### Result
+Thus, the ReactJS program to work with states was successfully executed.
+
+---
+
+## 6(b) Write a Program to Add Styles (CSS & Sass Styling) and Display Data
+
+### Aim
+To write a ReactJS program to apply styles and display data.
+
+### Description
+
+Styling is used to change the appearance of elements in ReactJS.
+
+There are different types of styling:
+
+1. **Inline Styling:** CSS is written directly inside JSX elements.
+2. **External CSS:** CSS is written in a separate `.css` file and applied using `className`.
+
+Styling helps make web pages attractive and improves the user interface.
+
+### Technologies Used
+- ReactJS
+- JavaScript
+- JSX
+- CSS
+
+### Program: App.js
+
+```jsx
+import React from "react";
+
+function App() {
+    return (
+        <div style={{ textAlign: "center" }}>
+            <h1 style={{ color: "blue" }}>
+                Welcome to ReactJS
+            </h1>
+
+            <p style={{
+                color: "green",
+                fontSize: "18px",
+                fontWeight: "bold"
+            }}>
+                Styling Example
+            </p>
+
+            <h2>Student Details</h2>
+
+            <p>Name: Rahul</p>
+            <p>Course: CSE</p>
+        </div>
+    );
+}
+
+export default App;
+```
+
+### Execution
+
+```bash
+npm start
+```
+
+### Output
+
+```text
+Welcome to ReactJS
+
+Styling Example
+
+Student Details
+
+Name: Rahul
+Course: CSE
+```
+
+### Explanation
+
+1. `function App()` creates a functional component.
+2. `return()` returns JSX elements.
+3. `style={{ }}` is used to apply inline CSS.
+4. `color` changes the text color.
+5. `fontSize` changes the font size.
+6. `fontWeight` makes the text bold.
+7. Student details are displayed using JSX elements.
+
+### Important Concepts
+
+| Concept | Description |
+|---|---|
+| Inline CSS | Styling directly inside JSX |
+| External CSS | Styling using a separate CSS file |
+| style | Applies inline styles |
+| className | Assigns CSS classes |
+| fontSize | Changes text size |
+| color | Changes text color |
+
+### Result
+Thus, the ReactJS program to apply styles and display data was successfully executed.
+
+---
+
+## Important Viva Questions
+
+**1. What are Props in React?**
+
+Props are used to pass data from one component to another. They are read-only.
+
+**2. What is State in React?**
+
+State is an object or value used to store and manage data inside a component.
+
+**3. What is useState()?**
+
+`useState()` is a React Hook used to create and update state variables.
+
+**4. What is Inline CSS?**
+
+Inline CSS is used to apply styles directly inside JSX elements.
+
+**5. What is External CSS?**
+
+External CSS is written in a separate `.css` file and imported into the React component.
+
+**6. What is the difference between Props and State?**
+
+| Props | State |
+|---|---|
+| Passed from parent | Managed inside component |
+| Read-only | Can be updated |
+| Used to pass data | Used to manage data |
+
+## GitHub Commit Message
+
+```text
+Added Experiment 6 - Props, States and Styling (6a and 6b)
+```
