@@ -558,3 +558,70 @@ Adjacency List: [0, 2, 5, 6, 7]
 ## Result
 
 Thus, the shortest distances from the source vertex are calculated successfully using Dijkstra's algorithm with both Adjacency Matrix and Adjacency List representations.
+# Q7 – Job Sequencing with Deadlines Using Greedy Strategy
+
+## Aim
+To implement Job Sequencing with Deadlines using the Greedy strategy to maximize the total profit.
+
+## Program
+
+```python
+class Job:
+    def __init__(self, job_id, deadline, profit):
+        self.id = job_id
+        self.deadline = deadline
+        self.profit = profit
+
+def job_sequencing(jobs):
+    jobs.sort(key=lambda x: x.profit, reverse=True)
+
+    n = max(job.deadline for job in jobs)
+    result = [None] * n
+    total_profit = 0
+
+    for job in jobs:
+        for slot in range(job.deadline - 1, -1, -1):
+            if result[slot] is None:
+                result[slot] = job.id
+                total_profit += job.profit
+                break
+
+    scheduled_jobs = [j for j in result if j is not None]
+    return scheduled_jobs, total_profit
+
+jobs = [
+    Job('A', 7, 15),
+    Job('B', 2, 20),
+    Job('C', 5, 30),
+    Job('D', 3, 18),
+    Job('E', 4, 18),
+    Job('F', 5, 10),
+    Job('G', 2, 23),
+    Job('H', 7, 16),
+    Job('I', 3, 25)
+]
+
+scheduled_jobs, total_profit = job_sequencing(jobs)
+
+print("Scheduled Jobs:", scheduled_jobs)
+print("Total Profit:", total_profit)
+```
+
+## Output
+
+```text
+Scheduled Jobs: ['B', 'G', 'I', 'E', 'C', 'A', 'H']
+Total Profit: 147
+```
+
+## Explanation
+
+1. The Job class stores job ID, deadline and profit.
+2. Jobs are sorted in descending order of profit.
+3. An array is created to store scheduled jobs.
+4. Each job is placed in the latest available slot before its deadline.
+5. The profit of each scheduled job is added to the total profit.
+
+## Result
+
+Thus, Job Sequencing with Deadlines is implemented successfully using the Greedy strategy, and the maximum profit obtained is **147**.
