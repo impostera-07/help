@@ -733,3 +733,79 @@ Maximum value in Knapsack = 220
 
 ## Result
 The 0/1 Knapsack problem was successfully solved using Dynamic Programming. The maximum profit is **220**.
+# Q10 – N-Queens Problem Using Backtracking
+
+## Aim
+To implement the N-Queens problem using the Backtracking strategy.
+
+## Program
+```python
+def print_board(board):
+    for row in board:
+        print(" ".join('Q' if x else '.' for x in row))
+    print()
+
+def is_safe(board, row, col, n):
+    for i in range(col):
+        if board[row][i]:
+            return False
+
+    for i, j in zip(range(row, -1, -1), range(col, -1, -1)):
+        if board[i][j]:
+            return False
+
+    for i, j in zip(range(row, n), range(col, -1, -1)):
+        if board[i][j]:
+            return False
+
+    return True
+
+def solve_nq_util(board, col, n):
+    if col >= n:
+        return True
+
+    for i in range(n):
+        if is_safe(board, i, col, n):
+            board[i][col] = 1
+
+            if solve_nq_util(board, col + 1, n):
+                return True
+
+            board[i][col] = 0
+
+    return False
+
+def solve_n_queens(n):
+    board = [[0] * n for _ in range(n)]
+
+    if not solve_nq_util(board, 0, n):
+        print("No solution exists")
+        return
+
+    print_board(board)
+
+n = 4
+solve_n_queens(n)
+```
+
+## Output
+```text
+..Q.
+Q...
+...Q
+.Q..
+```
+
+## Explanation
+- `print_board()` displays the chessboard.
+- `is_safe()` checks rows and diagonals.
+- `solve_nq_util()` places queens one column at a time.
+- If a position is not suitable, backtracking removes the queen and tries another position.
+- The process continues until all queens are placed safely.
+
+## Complexity
+- Time Complexity: O(N!)
+- Space Complexity: O(N²) for the board.
+
+## Result
+The N-Queens problem was successfully solved using the Backtracking strategy.
