@@ -684,3 +684,52 @@ Maximum value in Knapsack = 240.0
 ## Result
 
 Thus, the Fractional Knapsack problem is successfully solved using the Greedy strategy, and the maximum value obtained is **240.0**.
+# Q9 – 0/1 Knapsack Using Dynamic Programming
+
+## Aim
+To solve the 0/1 Knapsack problem using Dynamic Programming.
+
+## Program
+```python
+def knapsack_dp(values, weights, capacity):
+    n = len(values)
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+
+    for i in range(1, n + 1):
+        for w in range(capacity + 1):
+            if weights[i - 1] <= w:
+                dp[i][w] = max(
+                    dp[i - 1][w],
+                    values[i - 1] + dp[i - 1][w - weights[i - 1]]
+                )
+            else:
+                dp[i][w] = dp[i - 1][w]
+
+    return dp[n][capacity]
+
+
+values = [60, 100, 120]
+weights = [10, 20, 30]
+W = 50
+
+print("Maximum value in Knapsack =", knapsack_dp(values, weights, W))
+```
+
+## Output
+```text
+Maximum value in Knapsack = 220
+```
+
+## Explanation
+- `values` stores the profit of each item.
+- `weights` stores the weight of each item.
+- `dp` stores the maximum profit for each item and capacity.
+- If an item fits, the program compares taking it or skipping it.
+- Finally, it returns the maximum profit.
+
+## Complexity
+- Time Complexity: O(n × W)
+- Space Complexity: O(n × W)
+
+## Result
+The 0/1 Knapsack problem was successfully solved using Dynamic Programming. The maximum profit is **220**.
