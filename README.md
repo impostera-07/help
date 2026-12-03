@@ -453,3 +453,108 @@ Thus, Quick Sort and Merge Sort were implemented successfully, and their executi
 
 **Experiment:** 05  
 **Topic:** Quick Sort and Merge Sort
+# Q6 – Single Source Shortest Path Using Dijkstra's Algorithm
+
+## Aim
+To compare the performance of Single Source Shortest Paths using the Greedy method when the graph is represented by Adjacency Matrix and Adjacency List.
+
+## Program
+
+```python
+import heapq
+
+# Adjacency Matrix
+matrix = [
+    [0, 2, 0, 6, 0],
+    [2, 0, 3, 8, 5],
+    [0, 3, 0, 0, 7],
+    [6, 8, 0, 0, 9],
+    [0, 5, 7, 9, 0]
+]
+
+# Adjacency List
+alist = [
+    [(1, 2), (3, 6)],
+    [(0, 2), (2, 3), (4, 5)],
+    [(1, 3), (4, 7)],
+    [(0, 6), (1, 8), (4, 9)],
+    [(1, 5), (2, 7), (3, 9)]
+]
+
+# Dijkstra using Adjacency Matrix
+def dijkstra_matrix(graph, src):
+    n = len(graph)
+    dist = [float('inf')] * n
+    dist[src] = 0
+    pq = [(0, src)]
+
+    while pq:
+        d, u = heapq.heappop(pq)
+
+        if d > dist[u]:
+            continue
+
+        for v in range(n):
+            if graph[u][v] != 0:
+                new_dist = dist[u] + graph[u][v]
+
+                if new_dist < dist[v]:
+                    dist[v] = new_dist
+                    heapq.heappush(pq, (dist[v], v))
+
+    return dist
+
+# Dijkstra using Adjacency List
+def dijkstra_list(graph, src):
+    n = len(graph)
+    dist = [float('inf')] * n
+    dist[src] = 0
+    pq = [(0, src)]
+
+    while pq:
+        d, u = heapq.heappop(pq)
+
+        if d > dist[u]:
+            continue
+
+        for v, w in graph[u]:
+            if dist[u] + w < dist[v]:
+                dist[v] = dist[u] + w
+                heapq.heappush(pq, (dist[v], v))
+
+    return dist
+
+source = 0
+
+print("Shortest distances from node", source)
+print("Adjacency Matrix:", dijkstra_matrix(matrix, source))
+print("Adjacency List:", dijkstra_list(alist, source))
+```
+
+## Output
+
+```text
+Shortest distances from node 0
+Adjacency Matrix: [0, 2, 5, 6, 7]
+Adjacency List: [0, 2, 5, 6, 7]
+```
+
+## Explanation
+
+1. **Adjacency Matrix:** Represents the graph using a 2D array.
+2. **Adjacency List:** Stores each vertex along with its neighboring vertices and weights.
+3. **Dijkstra's Algorithm:** Finds the shortest distance from the source vertex to all other vertices.
+4. **Priority Queue:** Selects the vertex with the minimum distance.
+5. **Relaxation:** Updates the distance whenever a shorter path is found.
+6. **`heapq`:** Python module used to implement the priority queue.
+
+## Time Complexity
+
+| Representation | Time Complexity |
+|---|---|
+| Adjacency Matrix with priority queue | O(V² + E log V) |
+| Adjacency List with priority queue | O((V + E) log V) |
+
+## Result
+
+Thus, the shortest distances from the source vertex are calculated successfully using Dijkstra's algorithm with both Adjacency Matrix and Adjacency List representations.
