@@ -308,3 +308,148 @@ Biconnected Components:
 ## Result
 
 Thus, the Python program to find the biconnected components of a graph using DFS was executed successfully.
+# Experiment 5: Quick Sort and Merge Sort
+
+## Aim
+To implement Quick Sort and Merge Sort and observe their execution time for various input sizes (Average, Best and Worst cases).
+
+## Program
+
+```python
+import random
+import time
+
+# Quick Sort
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    pivot = arr[len(arr)//2]
+
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+
+    return quick_sort(left) + middle + quick_sort(right)
+
+
+# Merge Sort
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr)//2
+
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    return merge(left, right)
+
+
+# Merge Function
+def merge(left, right):
+    result = []
+    i = j = 0
+
+    while i < len(left) and j < len(right):
+        if left[i] < right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
+
+
+# Execution Time
+def measure_time(sort_func, arr):
+    start = time.time()
+    sort_func(arr)
+    end = time.time()
+    return end - start
+
+
+sizes = [1000, 5000, 10000]
+
+for size in sizes:
+    print("\nInput Size:", size)
+
+    arr = [random.randint(0, size) for i in range(size)]
+
+    cases = [
+        ("Average", arr),
+        ("Best", sorted(arr)),
+        ("Worst", sorted(arr, reverse=True))
+    ]
+
+    for case, data in cases:
+        qtime = measure_time(quick_sort, data.copy())
+        mtime = measure_time(merge_sort, data.copy())
+
+        print(case, "Case")
+        print("Quick Sort:", round(qtime, 5))
+        print("Merge Sort:", round(mtime, 5))
+```
+
+## Sample Output
+
+*Execution time may vary depending on the system.*
+
+```text
+Input Size: 1000
+
+Average Case
+Quick Sort: (time varies)
+Merge Sort: (time varies)
+
+Best Case
+Quick Sort: (time varies)
+Merge Sort: (time varies)
+
+Worst Case
+Quick Sort: (time varies)
+Merge Sort: (time varies)
+```
+
+## Explanation
+
+**1. Quick Sort**
+- Selects a pivot element.
+- Divides elements into left, middle and right groups.
+- Recursively sorts the left and right groups.
+
+**2. Merge Sort**
+- Divides the array into two halves.
+- Recursively sorts both halves.
+- Merges the sorted halves.
+
+**3. merge()**
+- Combines two sorted arrays into one sorted array.
+
+**4. measure_time()**
+- Calculates the execution time of a sorting algorithm using `time.time()`.
+
+**5. Input Cases**
+- Average Case: Random elements.
+- Best Case: Sorted elements.
+- Worst Case: Reverse-sorted elements.
+
+## Time Complexity
+
+| Algorithm | Best Case | Average Case | Worst Case |
+|---|---|---|---|
+| Quick Sort | O(n log n) | O(n log n) | O(n²) |
+| Merge Sort | O(n log n) | O(n log n) | O(n log n) |
+
+## Result
+
+Thus, Quick Sort and Merge Sort were implemented successfully, and their execution times were observed for different input sizes and input arrangements.
+
+---
+
+**Experiment:** 05  
+**Topic:** Quick Sort and Merge Sort
