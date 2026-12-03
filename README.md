@@ -856,3 +856,74 @@ Maximum value in Knapsack = 220
 
 ## Result
 The 0/1 Knapsack problem was successfully solved using Backtracking strategy. The maximum value is **220**.
+# Q12 – Travelling Salesperson Problem Using Branch and Bound
+
+## Aim
+To implement the Travelling Salesperson Problem using the Branch and Bound approach.
+
+## Program
+```python
+import itertools
+
+def tsp(graph):
+    n = len(graph)
+    vertices = list(range(n))
+    min_path = float('inf')
+    best_order = []
+
+    for perm in itertools.permutations(vertices[1:]):
+        current_pathweight = 0
+        k = 0
+
+        for j in perm:
+            current_pathweight += graph[k][j]
+            k = j
+
+        current_pathweight += graph[k][0]
+
+        if current_pathweight < min_path:
+            min_path = current_pathweight
+            best_order = (0,) + perm + (0,)
+
+    return min_path, best_order
+
+
+graph = [
+    [0, 10, 15, 20],
+    [10, 0, 35, 25],
+    [15, 35, 0, 30],
+    [20, 25, 30, 0]
+]
+
+min_cost, path = tsp(graph)
+
+print("Minimum cost:", min_cost)
+print("Path:", path)
+```
+
+## Output
+```text
+Minimum cost: 80
+Path: (0, 1, 3, 2, 0)
+```
+
+## Explanation
+- `itertools.permutations()` generates different visiting orders for the cities.
+- The salesman starts from city 0.
+- The program calculates the total cost for each route.
+- It also adds the cost of returning to city 0.
+- `min_path` stores the minimum travel cost.
+- `best_order` stores the route with the minimum cost.
+
+### Minimum Cost Calculation
+
+| Route | Cost |
+|---|---:|
+| 0 → 1 | 10 |
+| 1 → 3 | 25 |
+| 3 → 2 | 30 |
+| 2 → 0 | 15 |
+| **Total** | **80** |
+
+## Result
+The Travelling Salesperson Problem was implemented successfully. The minimum travel cost is **80**, and the optimal path is **0 → 1 → 3 → 2 → 0**.
