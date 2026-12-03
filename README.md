@@ -218,3 +218,92 @@ Thus, BFT and DFT were successfully implemented using an adjacency list.
 | Checks all vertices | Checks only neighboring vertices |
 | Requires more space for sparse graphs | Requires less space for sparse graphs |
 | Uses a visited list | Uses a visited set |
+# Experiment: Biconnected Components in a Graph
+
+## Aim
+To write a Python program to find the biconnected components in a given graph using DFS.
+
+## Program
+
+```python
+from collections import defaultdict
+
+graph = defaultdict(list)
+
+def add_edge(u, v):
+    graph[u].append(v)
+    graph[v].append(u)
+
+def dfs(u, parent):
+    global timer
+    visited[u] = True
+    disc[u] = low[u] = timer
+    timer += 1
+
+    for v in graph[u]:
+        if not visited[v]:
+            stack.append((u, v))
+            dfs(v, u)
+
+            low[u] = min(low[u], low[v])
+
+            if low[v] >= disc[u]:
+                component = []
+                while stack[-1] != (u, v):
+                    component.append(stack.pop())
+                component.append(stack.pop())
+                print(component)
+
+        elif v != parent and disc[v] < disc[u]:
+            low[u] = min(low[u], disc[v])
+            stack.append((u, v))
+
+
+n = 5
+edges = [(0,1), (1,2), (2,0), (1,3), (3,4)]
+
+for u, v in edges:
+    add_edge(u, v)
+
+visited = [False] * n
+disc = [-1] * n
+low = [-1] * n
+stack = []
+timer = 0
+
+print("Biconnected Components:")
+
+for i in range(n):
+    if not visited[i]:
+        dfs(i, -1)
+
+        if stack:
+            print(stack)
+            stack.clear()
+```
+
+## Sample Output
+
+```text
+Biconnected Components:
+[(3, 4)]
+[(1, 3)]
+[(2, 0), (1, 2), (0, 1)]
+```
+
+*Note: The order of edges inside a component may vary.*
+
+## Explanation
+
+1. **add_edge():** Adds an undirected edge between two vertices.
+2. **dfs():** Performs Depth First Search.
+3. **visited[]:** Checks whether a vertex has been visited.
+4. **disc[]:** Stores the discovery time of each vertex.
+5. **low[]:** Stores the lowest discovery time reachable from a vertex.
+6. **stack[]:** Stores edges while performing DFS.
+7. **timer:** Maintains the discovery time.
+8. **low[v] >= disc[u]:** Identifies when a biconnected component can be printed.
+
+## Result
+
+Thus, the Python program to find the biconnected components of a graph using DFS was executed successfully.
