@@ -221,7 +221,7 @@ Thus, BFT and DFT were successfully implemented using an adjacency list.
 # Experiment: Biconnected Components in a Graph
 
 ## Aim
-To write a Python program to find the biconnected components in a given graph using DFS.
+4 To write a Python program to find the biconnected components in a given graph using DFS.
 
 ## Program
 
