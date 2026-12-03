@@ -8,32 +8,30 @@ To construct Min Heap and Max Heap using arrays, delete any element and display 
 ```python
 import heapq
 
+# Create Min Heap and Max Heap
 min_heap = []
 max_heap = []
 
-elements = [40, 10, 30, 50, 20]
+# Insert elements
+a = [40, 10, 30, 50, 20]
 
-print("Inserting elements:", elements)
+for i in a:
+    heapq.heappush(min_heap, i)
+    heapq.heappush(max_heap, -i)
 
-for e in elements:
-    heapq.heappush(min_heap, e)
-    heapq.heappush(max_heap, -e)
-
+# Display heaps
 print("Min Heap:", min_heap)
 print("Max Heap:", [-x for x in max_heap])
 
-val = 30
+# Delete element
+x = 30
 
-print("\nDeleting", val, "...")
+min_heap.remove(x)
+heapq.heapify(min_heap)
+max_heap.remove(-x)
+heapq.heapify(max_heap)
 
-if val in min_heap:
-    min_heap.remove(val)
-    heapq.heapify(min_heap)
-
-if -val in max_heap:
-    max_heap.remove(-val)
-    heapq.heapify(max_heap)
-
+# Display after deletion
 print("Min Heap after deletion:", min_heap)
 print("Max Heap after deletion:", [-x for x in max_heap])
 ```
