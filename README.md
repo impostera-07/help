@@ -218,7 +218,8 @@ Thus, BFT and DFT were successfully implemented using an adjacency list.
 | Checks all vertices | Checks only neighboring vertices |
 | Requires more space for sparse graphs | Requires less space for sparse graphs |
 | Uses a visited list | Uses a visited set |
-# Experiment: Biconnected Components in a Graph
+============================================================================================================================
+# Experiment:  4 Biconnected Components in a Graph
 
 ## Aim
 4 To write a Python program to find the biconnected components in a given graph using DFS.
