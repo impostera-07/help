@@ -625,3 +625,62 @@ Total Profit: 147
 ## Result
 
 Thus, Job Sequencing with Deadlines is implemented successfully using the Greedy strategy, and the maximum profit obtained is **147**.
+# Q8 – Fractional Knapsack Using Greedy Strategy
+
+## Aim
+To find the optimal solution for the Knapsack problem using the Greedy strategy.
+
+## Program
+
+```python
+def fractional_knapsack(values, weights, capacity):
+    ratio = [(v / w, v, w) for v, w in zip(values, weights)]
+
+    ratio.sort(reverse=True)
+
+    total_value = 0
+
+    for r, v, w in ratio:
+        if capacity <= 0:
+            break
+
+        amount = min(w, capacity)
+        total_value += (v / w) * amount
+        capacity -= amount
+
+    return total_value
+
+
+values = [60, 100, 120]
+weights = [10, 20, 30]
+capacity = 50
+
+result = fractional_knapsack(values, weights, capacity)
+
+print("Maximum value in Knapsack =", result)
+```
+
+## Output
+
+```text
+Maximum value in Knapsack = 240.0
+```
+
+## Explanation
+
+1. Calculate the value-to-weight ratio of each item.
+2. Sort the items in descending order of their ratios.
+3. Select the item with the highest ratio first.
+4. Add the item's value to the total value.
+5. If the item cannot fit completely, take a fraction of it.
+6. Continue until the capacity becomes zero.
+
+## Time Complexity
+
+- Sorting: O(n log n)
+- Selecting items: O(n)
+- Overall: O(n log n)
+
+## Result
+
+Thus, the Fractional Knapsack problem is successfully solved using the Greedy strategy, and the maximum value obtained is **240.0**.
