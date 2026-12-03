@@ -64,3 +64,157 @@ Max Heap after deletion: [50, 40, 10, 20]
 ## Result
 
 Thus, Min Heap and Max Heap were successfully constructed using arrays, an element was deleted, and the updated heaps were displayed.
+# Q3. Breadth First Traversal (BFT) and Depth First Traversal (DFT)
+
+## 3(a) BFT and DFT using Adjacency Matrix
+
+### Aim
+To implement Breadth First Traversal (BFT) and Depth First Traversal (DFT) for a graph represented using an adjacency matrix.
+
+### Program
+
+```python
+from collections import deque
+
+graph_matrix = [
+    [0, 1, 1, 0],
+    [1, 0, 0, 1],
+    [1, 0, 0, 1],
+    [0, 1, 1, 0]
+]
+
+# BFT
+def bft_matrix(graph, start):
+    n = len(graph)
+    visited = [False] * n
+    queue = deque([start])
+    visited[start] = True
+
+    while queue:
+        v = queue.popleft()
+        print(v, end=' ')
+
+        for i in range(n):
+            if graph[v][i] == 1 and not visited[i]:
+                queue.append(i)
+                visited[i] = True
+
+# DFT
+def dft_matrix(graph, start, visited=None):
+    if visited is None:
+        visited = [False] * len(graph)
+
+    visited[start] = True
+    print(start, end=' ')
+
+    for i in range(len(graph)):
+        if graph[start][i] == 1 and not visited[i]:
+            dft_matrix(graph, i, visited)
+
+print("BFT (Adjacency Matrix):")
+bft_matrix(graph_matrix, 0)
+
+print("\nDFT (Adjacency Matrix):")
+dft_matrix(graph_matrix, 0)
+```
+
+### Output
+
+```text
+BFT (Adjacency Matrix):
+0 1 2 3
+
+DFT (Adjacency Matrix):
+0 1 3 2
+```
+
+### Explanation
+- **BFT:** Uses a queue to visit nodes level by level.
+- **DFT:** Uses recursion to visit a node and explore its unvisited neighbors.
+- The `visited` list prevents visiting the same node more than once.
+
+### Result
+Thus, BFT and DFT were successfully implemented using an adjacency matrix.
+
+---
+
+## 3(b) BFT and DFT using Adjacency List
+
+### Aim
+To implement Breadth First Traversal (BFT) and Depth First Traversal (DFT) for a graph represented using an adjacency list.
+
+### Program
+
+```python
+from collections import deque
+
+graph_list = {
+    0: [1, 2],
+    1: [0, 3],
+    2: [0, 3],
+    3: [1, 2]
+}
+
+# BFT
+def bft_list(graph, start):
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+
+    while queue:
+        v = queue.popleft()
+        print(v, end=' ')
+
+        for i in graph[v]:
+            if i not in visited:
+                queue.append(i)
+                visited.add(i)
+
+# DFT
+def dft_list(graph, start, visited=None):
+    if visited is None:
+        visited = set()
+
+    visited.add(start)
+    print(start, end=' ')
+
+    for i in graph[start]:
+        if i not in visited:
+            dft_list(graph, i, visited)
+
+print("BFT (Adjacency List):")
+bft_list(graph_list, 0)
+
+print("\nDFT (Adjacency List):")
+dft_list(graph_list, 0)
+```
+
+### Output
+
+```text
+BFT (Adjacency List):
+0 1 2 3
+
+DFT (Adjacency List):
+0 1 3 2
+```
+
+### Explanation
+- **BFT:** Uses a queue to visit neighboring nodes first.
+- **DFT:** Uses recursion to explore each unvisited neighbor.
+- `graph[v]` gives the list of neighboring vertices.
+- The `visited` set prevents repeated visits.
+
+### Result
+Thus, BFT and DFT were successfully implemented using an adjacency list.
+
+---
+
+## Difference Between Adjacency Matrix and Adjacency List
+
+| Adjacency Matrix | Adjacency List |
+|---|---|
+| Uses a 2D array | Uses a dictionary of lists |
+| Checks all vertices | Checks only neighboring vertices |
+| Requires more space for sparse graphs | Requires less space for sparse graphs |
+| Uses a visited list | Uses a visited set |
