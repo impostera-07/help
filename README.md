@@ -809,3 +809,50 @@ Q...
 
 ## Result
 The N-Queens problem was successfully solved using the Backtracking strategy.
+# Q11 – 0/1 Knapsack Using Backtracking
+
+## Aim
+To solve the 0/1 Knapsack problem using Backtracking strategy.
+
+## Program
+
+```python
+def knapsack_backtrack(values, weights, capacity, n):
+    if n == 0 or capacity == 0:
+        return 0
+
+    if weights[n - 1] > capacity:
+        return knapsack_backtrack(values, weights, capacity, n - 1)
+
+    else:
+        return max(
+            values[n - 1] + knapsack_backtrack(values, weights, capacity - weights[n - 1], n - 1),
+            knapsack_backtrack(values, weights, capacity, n - 1)
+        )
+
+
+values = [60, 100, 120]
+weights = [10, 20, 30]
+W = 50
+
+max_value = knapsack_backtrack(values, weights, W, len(values))
+
+print("Maximum value in Knapsack =", max_value)
+```
+
+## Output
+
+```text
+Maximum value in Knapsack = 220
+```
+
+## Explanation
+- The function checks whether the item fits in the remaining capacity.
+- If the item is too heavy, it skips that item.
+- Otherwise, it considers two choices:
+  - Include the current item.
+  - Exclude the current item.
+- The `max()` function returns the maximum profit.
+
+## Result
+The 0/1 Knapsack problem was successfully solved using Backtracking strategy. The maximum value is **220**.
